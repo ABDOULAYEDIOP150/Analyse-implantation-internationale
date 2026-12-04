@@ -1,6 +1,6 @@
 # Choisir une nouvelle zone d'implantation
 
-**Test technique Equancy** | Abdoulaye Diop | Octobre 2026
+**Étude d'aide à la décision pour une direction logistique** | Abdoulaye Diop | Octobre 2026
 
 Croissance économique, émissions de CO₂ et éducation dans 158 pays, de 2000 à 2021.
 
@@ -8,7 +8,11 @@ Croissance économique, émissions de CO₂ et éducation dans 158 pays, de 2000
 
 ## Le contexte
 
-Une entreprise internationale cherche une nouvelle zone géographique pour s'implanter. Sa direction logistique veut s'appuyer sur des données publiques pour répondre à trois questions :
+Une entreprise internationale cherche une nouvelle zone géographique pour s'implanter. Avant d'engager des études de terrain coûteuses, sa direction logistique veut présélectionner des pays à partir de données publiques, en combinant dynamisme économique et empreinte carbone maîtrisée.
+
+Le projet couvre toute la chaîne : préparation et contrôle qualité des données, modèle en étoile, analyse statistique en Python et SQL, tableau de bord Power BI et présentation des recommandations à la direction.
+
+La direction a posé trois questions :
 
 | | Question |
 |---|---|
@@ -28,15 +32,16 @@ Une entreprise internationale cherche une nouvelle zone géographique pour s'imp
 ## Contenu du projet
 
 ```
-PROJET EQUANCY/
+analyse-implantation-internationale/
 ├── README.md
-├── requirements.txt                        bibliothèques Python à installer
-├── traitement de donnes.ipynb              étape 1 : préparation des données et modèle
-├── analyse_donneesequancy.ipynb            étape 2 : analyse et tests statistiques
-├── Projet Equancy Diop  Abdoulaye.pbix     étape 3 : tableau de bord Power BI
-├── images/                                 captures du tableau de bord utilisées dans ce README
+├── requirements.txt                       bibliothèques Python à installer
+├── 01_preparation_donnees.ipynb           étape 1 : préparation des données et modèle
+├── 02_analyse_implantation.ipynb          étape 2 : analyse et tests statistiques
+├── tableau_de_bord_implantation.pbix      étape 3 : tableau de bord Power BI
+├── presentation_implantation.pdf          étape 4 : présentation des résultats à la direction
+├── images/                                captures du tableau de bord utilisées dans ce README
 └── data/
-    ├── raw/          les 6 fichiers fournis, jamais modifiés
+    ├── raw/          les 6 fichiers sources, jamais modifiés
     ├── reference/    table des continents par code pays
     ├── processed/    les fichiers nettoyés, un par source
     ├── mart/         le modèle en étoile lu par l'analyse et par Power BI
@@ -45,7 +50,7 @@ PROJET EQUANCY/
 
 ## Les données
 
-Six fichiers publics ont été fournis :
+L'étude s'appuie sur six jeux de données publics :
 
 | Fichier | Ce qu'il contient | Années utiles |
 |---|---|---|
@@ -69,7 +74,7 @@ Le projet suit quatre étapes. Chacune garde ses fichiers dans un dossier sépar
 
 ### Étape 1 : préparer les données
 
-Notebook `traitement de donnes.ipynb`.
+Notebook `01_preparation_donnees.ipynb`.
 
 Chaque fichier passe par le même déroulé :
 
@@ -106,7 +111,7 @@ Le modèle contient 235 pays et territoires, plus la ligne Monde, sur 22 années
 
 ### Étape 3 : analyser
 
-Notebook `analyse_donneesequancy.ipynb`. Il lit le modèle avec **DuckDB**, qui permet d'interroger les fichiers CSV en SQL, puis répond aux questions dans l'ordre :
+Notebook `02_analyse_implantation.ipynb`. Il lit le modèle avec **DuckDB**, qui permet d'interroger les fichiers CSV en SQL, puis répond aux questions dans l'ordre :
 
 | Partie | Contenu |
 |---|---|
@@ -122,6 +127,8 @@ Chaque partie suit la même logique : la méthode expliquée simplement, le calc
 ### Étape 4 : présenter
 
 Le tableau de bord Power BI reprend les résultats sur quatre pages : Accueil, Croissance, Corrélations, Empreinte carbone. Un filtre par continent est disponible sur toutes les pages.
+
+Les conclusions et la recommandation sont aussi présentées dans `presentation_implantation.pdf`, un support de 23 diapositives destiné à la direction.
 
 ## Les hypothèses
 
@@ -245,9 +252,9 @@ Prérequis : Python 3.11 ou plus récent, et Power BI Desktop pour ouvrir le tab
    jupyter notebook
    ```
 4. Exécuter les notebooks dans cet ordre :
-   1. `traitement de donnes.ipynb` : produit `data/processed` et le modèle de `data/mart` ;
-   2. `analyse_donneesequancy.ipynb` : produit les résultats de `data/resultats`.
-5. Ouvrir `Projet Equancy Diop  Abdoulaye.pbix` dans Power BI Desktop. Si les fichiers ont été déplacés, mettre à jour le chemin des sources dans **Transformer les données**, puis **Paramètres de la source de données**.
+   1. `01_preparation_donnees.ipynb` : produit `data/processed` et le modèle de `data/mart` ;
+   2. `02_analyse_implantation.ipynb` : produit les résultats de `data/resultats`.
+5. Ouvrir `tableau_de_bord_implantation.pbix` dans Power BI Desktop. Si les fichiers ont été déplacés, mettre à jour le chemin des sources dans **Transformer les données**, puis **Paramètres de la source de données**.
 
 ## Outils utilisés
 
